@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Chains and Webs - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #fdf2f8;
+            color: #500724;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .btn-check {
+            background-color: #ec4899;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-check:hover {
+            background-color: #be185d;
+            transform: scale(1.05);
+        }
+
+        .matching-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 1em;
+        }
+
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .drop-zone {
+            min-height: 50px;
+            border: 2px dashed #f9a8d4;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+            background: #fff1f2;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header -->
+    <header class="max-w-5xl mx-auto text-center mb-12">
+        <h1 class="text-4xl md:text-6xl font-bold text-pink-900 mb-4">Food Chains and Webs</h1>
+        
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-pink-500">
+                <h2 class="text-xl font-bold mb-2 text-pink-800">Learning Objectives</h2>
+                <ul class="list-disc list-inside space-y-1 text-pink-700 text-sm">
+                    <li>Describe food chains and webs and their importance.</li>
+                    <li>Interpret food webs and explain how factors affect them.</li>
+                </ul>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border-l-8 border-purple-500">
+                <h2 class="text-xl font-bold mb-2 text-purple-800">Key Vocabulary</h2>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-purple-100 px-3 py-1 rounded-full text-xs font-semibold">Herbivore</span>
+                    <span class="bg-purple-100 px-3 py-1 rounded-full text-xs font-semibold">Carnivore</span>
+                    <span class="bg-purple-100 px-3 py-1 rounded-full text-xs font-semibold">Omnivore</span>
+                    <span class="bg-purple-100 px-3 py-1 rounded-full text-xs font-semibold">Biomass</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto space-y-16">
+
+        <!-- Section 1: Food Chains -->
+        <section class="lesson-card p-8 border-2 border-pink-100">
+            <h2 class="text-3xl font-bold mb-6 text-pink-900">Understanding Food Chains</h2>
+            <p class="mb-6 text-pink-800">A food chain shows a <strong>single line</strong> of feeding relationships. The arrows point in the direction of <strong>energy flow</strong> (from the organism being eaten to the one eating it).</p>
+            
+            <!-- Definitions from Lesson -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="p-4 bg-pink-50 rounded-2xl border border-pink-200">
+                    <h4 class="font-bold text-pink-700 mb-2">Producer</h4>
+                    <p class="text-sm">Captures sunlight to produce food through photosynthesis.</p>
+                </div>
+                <div class="p-4 bg-pink-50 rounded-2xl border border-pink-200">
+                    <h4 class="font-bold text-pink-700 mb-2">Primary Consumer</h4>
+                    <p class="text-sm">Animals that feed on the producers. They are normally herbivores.</p>
+                </div>
+                <div class="p-4 bg-pink-50 rounded-2xl border border-pink-200">
+                    <h4 class="font-bold text-pink-700 mb-2">Secondary Consumer</h4>
+                    <p class="text-sm">Animals that feed on primary consumers. They are normally carnivores.</p>
+                </div>
+            </div>
+
+            <!-- Chain Illustration -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-12 bg-pink-50 p-6 rounded-3xl">
+                <div class="text-center">
+                    <div class="text-4xl mb-2">🥬</div>
+                    <p class="font-bold">Lettuce</p>
+                    <span class="text-xs text-pink-600">(Producer)</span>
+                </div>
+                <div class="text-3xl text-pink-300">➞</div>
+                <div class="text-center">
+                    <div class="text-4xl mb-2">🐇</div>
+                    <p class="font-bold">Rabbit</p>
+                    <span class="text-xs text-pink-600">(Primary Consumer)</span>
+                </div>
+                <div class="text-3xl text-pink-300">➞</div>
+                <div class="text-center">
+                    <div class="text-4xl mb-2">🦊</div>
+                    <p class="font-bold">Fox</p>
+                    <span class="text-xs text-pink-600">(Secondary Consumer)</span>
+                </div>
+            </div>
+
+            <!-- Build a Chain Task -->
+            <div class="bg-white p-6 rounded-2xl shadow-inner border border-pink-100">
+                <h3 class="font-bold text-lg mb-4">Task: Build a Garden Food Chain</h3>
+                <p class="text-sm mb-4 italic">Select the correct organisms in order to complete the sequence:</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <select id="chain-1" class="p-3 rounded-xl border-2 border-pink-200 matching-select bg-white">
+                        <option value="">Start...</option>
+                        <option value="flower">Flower</option>
+                        <option value="frog">Frog</option>
+                    </select>
+                    <select id="chain-2" class="p-3 rounded-xl border-2 border-pink-200 matching-select bg-white">
+                        <option value="">Then...</option>
+                        <option value="caterpillar">Caterpillar</option>
+                        <option value="snake">Snake</option>
+                    </select>
+                    <select id="chain-3" class="p-3 rounded-xl border-2 border-pink-200 matching-select bg-white">
+                        <option value="">Finally...</option>
+                        <option value="frog">Frog</option>
+                        <option value="leaves">Leaves</option>
+                    </select>
+                </div>
+                <button onclick="checkChain()" class="btn-check mt-6 w-full">Check Chain</button>
+                <p id="chain-feedback" class="mt-4 text-center font-bold"></p>
+            </div>
+        </section>
+
+        <!-- Section 2: Food Webs -->
+        <section class="lesson-card p-8">
+            <h2 class="text-3xl font-bold mb-6 text-pink-900">Interpreting Food Webs</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-4">
+                    <p>A food web is an <strong>interconnection of many food chains</strong>. It reflects the complexity of an ecosystem where most animals eat more than one type of food.</p>
+                    <div class="bg-purple-50 p-6 rounded-2xl border border-purple-100">
+                        <h4 class="font-bold text-purple-800 mb-4">Analyze the Web:</h4>
+                        <div class="space-y-4 text-sm">
+                            <div>
+                                <p class="mb-1">1. Which organism has the most sources of food (is part of the most chains)?</p>
+                                <select id="web-q1" class="w-full p-2 border rounded-lg bg-white">
+                                    <option value="">Select...</option>
+                                    <option value="python">Python</option>
+                                    <option value="eagle">Eagle</option>
+                                    <option value="fox">Fox</option>
+                                </select>
+                            </div>
+                            <div>
+                                <p class="mb-1">2. What happens if the <strong>Thrush</strong> population decreases?</p>
+                                <select id="web-q2" class="w-full p-2 border rounded-lg bg-white">
+                                    <option value="">Select...</option>
+                                    <option value="up">Fruit flies increase, Foxes/Eagles decrease</option>
+                                    <option value="down">Everything decreases</option>
+                                    <option value="none">No effect</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button onclick="checkWebAnswers()" class="mt-4 bg-purple-500 text-white px-4 py-2 rounded-lg font-bold hover:bg-purple-600 transition w-full">Check Web Analysis</button>
+                    </div>
+                </div>
+                <div class="flex justify-center bg-white p-4 rounded-3xl shadow-lg border border-pink-50">
+                    <!-- Accurate Vector Illustration of a Food Web -->
+                    <svg viewBox="0 0 300 300" width="350">
+                        <defs>
+                            <marker id="arrowhead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#f472b6" />
+                            </marker>
+                        </defs>
+                        
+                        <g font-size="10" font-weight="bold" text-anchor="middle">
+                            <!-- Producers (Trophic Level 1) -->
+                            <text x="50" y="280" fill="#166534">Wheat</text>
+                            <text x="150" y="280" fill="#166534">Flower</text>
+                            <text x="250" y="280" fill="#166534">Mangoes</text>
+                            
+                            <!-- Primary Consumers (Trophic Level 2) -->
+                            <text x="40" y="210">Rat</text>
+                            <text x="110" y="210">Locust</text>
+                            <text x="180" y="210">Butterfly</text>
+                            <text x="255" y="210">Fruit Fly</text>
+                            
+                            <!-- Secondary Consumers (Trophic Level 3) -->
+                            <text x="70" y="140">Toad</text>
+                            <text x="150" y="140">Spider</text>
+                            <text x="230" y="140">Thrush</text>
+                            
+                            <!-- Tertiary Consumers / Apex (Trophic Level 4) -->
+                            <text x="80" y="60">Python</text>
+                            <text x="150" y="60">Fox</text>
+                            <text x="220" y="60">Eagle</text>
+
+                            <!-- ARROWS: Energy Flow -->
+                            <path d="M50 265 L45 220" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M55 265 L100 220" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M150 265 L175 220" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M250 265 L255 220" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M110 200 L85 155" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M175 200 L155 155" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M185 200 L95 150" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M250 200 L170 155" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M260 200 L240 155" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M155 130 L215 130" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M45 200 L75 75" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M50 200 L130 75" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M40 195 L200 65" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M75 130 L80 75" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M80 130 L140 75" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M230 130 L160 75" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M240 130 L225 75" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                            <path d="M90 50 L200 50" fill="none" stroke="#f472b6" marker-end="url(#arrowhead)" /> 
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Pyramids -->
+        <section class="lesson-card p-8 border-2 border-purple-100">
+            <h2 class="text-3xl font-bold mb-6 text-purple-900">Trophic Levels & Pyramids</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="font-bold text-xl mb-4">Pyramid of Biomass</h3>
+                    <p class="text-sm mb-6">Biomass is the total dry mass of an organism. At each level, about <strong>90%</strong> of energy is lost through movement, growth, excretion, and reproduction.</p>
+                    
+                    <div class="relative w-full max-w-sm mx-auto h-64 flex flex-col justify-end items-center">
+                        <div class="bg-purple-800 w-12 h-10 mb-1 rounded flex items-center justify-center text-white text-[10px] font-bold">20J</div>
+                        <div class="bg-purple-600 w-24 h-10 mb-1 rounded flex items-center justify-center text-white text-[10px] font-bold">200J</div>
+                        <div class="bg-purple-400 w-48 h-10 mb-1 rounded flex items-center justify-center text-white text-[10px] font-bold">2,000J</div>
+                        <div class="bg-purple-200 w-full h-10 rounded flex items-center justify-center text-purple-900 text-[10px] font-bold">20,000J</div>
+                    </div>
+                    <p class="text-center text-xs mt-4 text-purple-600">Typical Energy Flow (10% transfer rule)</p>
+                </div>
+                <div class="bg-purple-900 text-white p-6 rounded-3xl">
+                    <h3 class="font-bold text-xl mb-4 text-purple-300">Why are pyramids useful?</h3>
+                    <p class="text-sm mb-6 italic">Answer the question below based on the content:</p>
+                    <div class="space-y-4">
+                        <p class="text-sm">Which pyramid type provides a more accurate picture of energy flow?</p>
+                        <div class="space-y-2">
+                            <button onclick="checkPyramidType('numbers', this)" class="w-full text-left p-3 rounded-xl border border-purple-700 bg-purple-800/50 hover:bg-purple-800 transition text-sm">Pyramid of Numbers</button>
+                            <button onclick="checkPyramidType('biomass', this)" class="w-full text-left p-3 rounded-xl border border-purple-700 bg-purple-800/50 hover:bg-purple-800 transition text-sm">Pyramid of Biomass</button>
+                        </div>
+                        <p id="pyramid-feedback" class="text-sm font-bold text-purple-200 min-h-[1.25rem]"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Bioaccumulation -->
+        <section class="lesson-card p-8 bg-slate-900 text-white">
+            <h2 class="text-3xl font-bold mb-6 text-slate-300">Ecosystem Stability & Bioaccumulation</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-slate-400 mb-6">A stable ecosystem maintains a constant ratio of prey to predators. However, human factors like <strong>bioaccumulation</strong> can disrupt this balance.</p>
+                    <div class="p-6 bg-slate-800 rounded-2xl border border-slate-700">
+                        <h4 class="font-bold text-yellow-400 mb-2">Definition: Bioaccumulation</h4>
+                        <p class="text-sm">The buildup of toxic chemicals (like pesticides) as they are passed up a food chain. Apex predators often suffer the most as they eat many contaminated prey.</p>
+                    </div>
+                </div>
+                <div class="bg-red-950 p-6 rounded-3xl border border-red-900">
+                    <h4 class="font-bold text-red-400 mb-4">Case Study Task</h4>
+                    <p class="text-sm mb-4">Ship hulls were once painted with pesticide-paint to prevent barnacles. How did this affect the aquatic web?</p>
+                    <textarea id="case-study-input" class="w-full p-4 rounded-xl bg-slate-900 border-2 border-red-900 focus:border-red-500 h-32 text-sm text-red-100" placeholder="Describe the movement of the poison up the food chain..."></textarea>
+                    <details class="mt-4 cursor-pointer text-xs text-red-300">
+                        <summary class="font-bold">Reveal Scientific explanation</summary>
+                        <p class="mt-2 bg-red-900/50 p-3 rounded-lg">The pesticides wash into the water and are absorbed by producers or small fish. As they are eaten, the concentration of poison increases at each trophic level (bioaccumulation), eventually reaching lethal levels in top predators like seals or large fish.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plenary Matching -->
+        <section class="lesson-card p-8 bg-pink-900 text-white">
+            <h2 class="text-3xl font-bold mb-8 text-pink-300 text-center">Plenary: Key Term Matching</h2>
+            <div id="plenary-container" class="space-y-4 max-w-2xl mx-auto text-pink-900">
+                <!-- Items generated by JS -->
+            </div>
+            <div class="mt-12 text-center flex flex-col items-center">
+                <button onclick="checkPlenary()" class="bg-pink-500 hover:bg-pink-400 px-10 py-3 rounded-full font-bold transition text-white shadow-lg">Submit Final Assessment</button>
+                <div id="plenary-score" class="mt-6 text-2xl font-bold text-pink-200"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="max-w-5xl mx-auto mt-16 py-8 text-center text-pink-600 border-t border-pink-200">
+        <p>© 2021 Biology Interactive Series - Food Chains & Ecosystems</p>
+    </footer>
+
+    <script>
+        // Section 1: Chain Logic
+        function checkChain() {
+            const c1 = document.getElementById('chain-1').value;
+            const c2 = document.getElementById('chain-2').value;
+            const c3 = document.getElementById('chain-3').value;
+            const feedback = document.getElementById('chain-feedback');
+
+            if (c1 === 'flower' && c2 === 'caterpillar' && c3 === 'frog') {
+                feedback.innerText = "🌟 Correct! Flower -> Caterpillar -> Frog";
+                feedback.className = "mt-4 text-center font-bold text-green-600";
+            } else {
+                feedback.innerText = "Try again! Remember to start with a producer.";
+                feedback.className = "mt-4 text-center font-bold text-red-600";
+            }
+        }
+
+        // Section 2: Web Logic
+        function checkWebAnswers() {
+            const q1 = document.getElementById('web-q1').value;
+            const q2 = document.getElementById('web-q2').value;
+            
+            let message = "";
+            if (q1 === 'eagle' && q2 === 'up') {
+                message = "Excellent analysis! You understand population interdependence and the accurate complexity of the web.";
+            } else if (q1 === 'eagle') {
+                message = "Question 1 is correct (Eagle has 4 food sources: Rat, Python, Thrush, Spider), but check Question 2 again.";
+            } else {
+                message = "Check your answers. Hint: Top predators often eat the most diverse range of prey, and population shifts ripple through the web.";
+            }
+            alert(message);
+        }
+
+        // Section 3: Pyramid Logic
+        function checkPyramidType(type, btn) {
+            const feedback = document.getElementById('pyramid-feedback');
+            if (type === 'biomass') {
+                feedback.innerText = "✓ Correct! Biomass accounts for the total dry mass, which better represents energy flow.";
+                feedback.className = "text-sm font-bold text-green-400 mt-2";
+            } else {
+                feedback.innerText = "✗ Not quite. Numbers can be misleading (e.g., one large tree supports many aphids).";
+                feedback.className = "text-sm font-bold text-red-400 mt-2";
+            }
+        }
+
+        // Plenary Logic
+        const terms = [
+            { term: "Food Chain", def: "A single line of feeding relationship between organisms" },
+            { term: "Food Web", def: "A network of many interconnected food chains" },
+            { term: "Bioaccumulation", def: "The build up of poison in a food web" },
+            { term: "Interdependence", def: "When organisms rely on each other for food and shelter" },
+            { term: "Biomass", def: "The total dry mass of organisms at a trophic level" }
+        ];
+
+        function initPlenary() {
+            const container = document.getElementById('plenary-container');
+            const shuffledDefs = [...terms].map(t => t.def).sort(() => Math.random() - 0.5);
+
+            terms.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = "flex flex-col md:flex-row items-center gap-4 bg-white p-3 rounded-xl shadow-sm border border-pink-100";
+                div.innerHTML = `
+                    <div class="w-full md:w-40 font-bold text-pink-800">${item.term}</div>
+                    <div class="flex-1 w-full">
+                        <select id="plenary-select-${i}" class="w-full p-2 rounded-lg border border-pink-200 text-sm matching-select bg-pink-50 focus:outline-none focus:border-pink-500">
+                            <option value="">Select definition...</option>
+                            ${shuffledDefs.map(d => `<option value="${d}">${d}</option>`).join('')}
+                        </select>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function checkPlenary() {
+            let score = 0;
+            terms.forEach((item, i) => {
+                const select = document.getElementById(`plenary-select-${i}`);
+                if (select.value === item.def) {
+                    select.classList.add('bg-green-100', 'border-green-500', 'text-green-800');
+                    select.classList.remove('bg-red-50', 'border-red-500');
+                    score++;
+                } else {
+                    select.classList.add('bg-red-50', 'border-red-500');
+                    select.classList.remove('bg-green-100', 'border-green-500');
+                }
+            });
+            const feedback = document.getElementById('plenary-score');
+            feedback.innerText = `Final Score: ${score} / ${terms.length}`;
+        }
+
+        window.onload = initPlenary;
+    </script>
+</body>
+</html>
